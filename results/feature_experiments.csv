@@ -1,0 +1,4 @@
+Features,Num features,Val RMSE,Test RMSE,NASA score
+window 10 (current),60,16.33,18.21,984.71
+"window 5, 10",90,15.98,18.4,918.97
+"windows 5, 10, 20",120,14.57,17.87,1122.76
