@@ -1,0 +1,5 @@
+Model,RMSE,MAE
+Dummy (always predicts the average),41.72,36.93
+Ridge (linear baseline),19.48,15.61
+Random Forest,16.53,11.7
+XGBoost,16.33,11.8

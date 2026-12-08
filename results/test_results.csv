@@ -1,0 +1,5 @@
+Model,Test RMSE,NASA score
+Dummy (always predicts the average),41.98,33780.97
+Ridge (linear baseline),20.56,1414.79
+Random Forest,19.54,1666.38
+XGBoost,18.21,984.71
