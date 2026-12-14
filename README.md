@@ -87,7 +87,9 @@ Assumptions: a planned service costs 1 unit, an unplanned failure costs 10 units
 
 ## Dashboard
 
-![Dashboard - engine detail](images/dashboard_engine.png)
+![Dashboard - engine detail - 1](images/dashboard_engine_1.png)
+
+![Dashboard - engine detail - 2](images/dashboard_engine_2.png)
 
 The Streamlit app shows each engine's predicted RUL, a Healthy / Warning / Critical status with adjustable thresholds, and sensor trends.
 
@@ -109,13 +111,37 @@ To re-run the analysis, download the data into `data/raw/` and run the notebooks
 ## Project structure
 
 ```
-app/streamlit_app.py       dashboard
-artifacts/                 trained model, feature list, test features
-images/                    charts used in this README
-notebooks/01_eda.ipynb     exploratory analysis
-notebooks/02_modeling.ipynb  features, models, SHAP, business impact
-results/                   result tables (CSV)
-requirements.txt           dependencies
+engine-rul-prediction/
+├── app/
+│   └── streamlit_app.py            # Streamlit dashboard
+├── artifacts/                      # files the dashboard loads
+│   ├── model.joblib                # trained XGBoost model
+│   ├── feature_cols.json           # feature names, in training order
+│   └── test_features.csv           # test-engine features
+├── data/
+│   └── raw/                        # NASA FD001 files (download separately, not in repo)
+├── images/                         # charts used in this README
+│   ├── correlation_heatmap.png
+│   ├── cost_vs_threshold.png
+│   ├── dashboard_engine.png
+│   ├── dashboard_fleet.png
+│   ├── engine_lifetimes.png
+│   ├── predicted_vs_actual.png
+│   ├── rolling_mean_example.png
+│   ├── sensor_degradation.png
+│   ├── sensor_importance.png
+│   └── shap_summary.png
+├── notebooks/
+│   ├── 01_eda.ipynb                # exploratory data analysis
+│   └── 02_modeling.ipynb           # features, models, SHAP, business impact
+├── results/                        # result tables
+│   ├── business_impact.csv
+│   ├── feature_experiments.csv
+│   ├── test_results.csv
+│   └── validation_results.csv
+├── .gitignore
+├── README.md
+└── requirements.txt                # dependencies
 ```
 
 ## Limitations
